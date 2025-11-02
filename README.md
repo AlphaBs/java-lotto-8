@@ -20,13 +20,19 @@
 - 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시키고, "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
   - Exception이 아닌 IllegalArgumentException, IllegalStateException 등과 같은 명확한 유형을 처리한다.
 
+- 제공된 Lotto 클래스를 사용하여 구현해야 한다.
+- Lotto에 numbers 이외의 필드(인스턴스 변수)를 추가할 수 없다.
+- numbers의 접근 제어자인 private은 변경할 수 없다.
+- Lotto의 패키지를 변경할 수 있다.
+
 # 구현 기능
 
-- 로또 발행하기: 중복되지 않는 6개 숫자 (1~45) 뽑기
-- 로또 게임 클래스: 한 회차의 로또 게임을 의미
-  - 로또 구매하기: 가격을 입력받고 그에 맞는 갯수만큼 로또를 발행
-    - 구입 금액이 1,000원으로 나누어 떨어지지 않는 경우 IllegalArgumentException
-    - 0이하 IllegalArgumentException
+- [x] 로또 발행: 중복되지 않는 6개 숫자 (1~45) 뽑기
+- [] 로도 구매: 가격을 입력받고 그에 맞는 갯수만큼 로또를 발행
+  - 구입 금액이 1,000원으로 나누어 떨어지지 않는 경우 IllegalArgumentException
+  - 0이하 IllegalArgumentException
+- [] 로또 게임: 한 회차의 로또 게임을 의미
+  - 로또 추가하기
   - 로또 당첨하기: 당첨번호 6개와 보너스 번호 하나를 입력받고, 당첨된 로또 찾아서 반환하기
     - 1~45 범위를 벗어나는 경우 IllegalArgumentException
     - 6개가 아닌 경우 IllegalArgumentException
@@ -36,11 +42,11 @@
     - 일치하는 번호 개수로 등수와 당첨금액을 찾기
     - 로또 결과를 컬렉션으로 반환
     - 게임 상태를 종료로 전환 이후 게임 객체에 호출은 모두 IllegalStateException
-- 로또 결과 컬렉션
+- [] 로또 결과 컬렉션
   - 당첨된 로또들을 저장
   - 등수별로 몇개의 당첨로또가 있는지 세기
   - 수익률 계산
-- 인터페이스
+- [] 인터페이스
   - 구입금액을 입력해 주세요. 정수 입력받기
   - N개를 구매했습니다. 출력하기
     - 로또번호를 오름차순으로 정렬하기
