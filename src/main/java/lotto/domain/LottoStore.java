@@ -18,20 +18,20 @@ public class LottoStore {
     public List<Lotto> purchase(Money money) {
         validateMoneyForLotto(money);
 
-        long amount = money.getAmount() / LOTTO_PRICE.getAmount();
+        long amount = money.amount() / LOTTO_PRICE.amount();
         return purchase(amount);
     }
 
     private void validateMoneyForLotto(Money money) {
-        if (!money.getCurrency().equals(Money.CURRENCY_WON)) {
+        if (!money.currency().equals(Money.CURRENCY_WON)) {
             throw new IllegalArgumentException("[ERROR] 원화로만 구매할 수 있습니다.");
         }
 
-        if (money.getAmount() <= 0) {
+        if (money.amount() <= 0) {
             throw new IllegalArgumentException("[ERROR] 구매할 금액은 0보다 커야 합니다.");
         }
 
-        if (money.getAmount() % LOTTO_PRICE.getAmount() != 0) {
+        if (money.amount() % LOTTO_PRICE.amount() != 0) {
             throw new IllegalArgumentException("[ERROR] 로또 가격으로 나누어 떨어지지 않는 금액입니다.");
         }
     }

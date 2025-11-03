@@ -5,7 +5,6 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoGame;
 import lotto.domain.LottoGameResult;
 import lotto.domain.LottoRank;
-import lotto.domain.LottoResult;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,11 +19,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,3,4,5,6)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.FIRST);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.FIRST);
     }
 
     @Test
@@ -35,11 +34,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,7,4,5,6)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.SECOND);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.SECOND);
     }
 
     @Test
@@ -50,11 +49,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,9,4,5,6)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.THIRD);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.THIRD);
     }
 
     @Test
@@ -65,11 +64,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,3,4,21,45)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.FOURTH);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.FOURTH);
     }
 
     @Test
@@ -80,11 +79,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,3,21,34,45)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.FIFTH);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.FIFTH);
     }
 
     @Test
@@ -95,11 +94,11 @@ public class LottoGameTest {
         // When
         game.add(new Lotto(List.of(1,2,13,14,15,16)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> results = gameResult.getRanks();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
-        assertThat(results.getFirst().rank()).isEqualTo(LottoRank.MISS);
+        assertThat(results.getFirst()).isEqualTo(LottoRank.MISS);
     }
 
     @Test
@@ -115,12 +114,9 @@ public class LottoGameTest {
         game.add(new Lotto(List.of(1,2,3,10,11,12)));
         game.add(new Lotto(List.of(1,2,10,11,12,13)));
         LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
-        List<LottoResult> results = gameResult.getResults();
+        List<LottoRank> ranks = gameResult.getRanks();
 
         // Then
-        List<LottoRank> ranks = results.stream()
-            .map(LottoResult::rank)
-            .toList();
         assertThat(ranks.size()).isEqualTo(6);
         assertThat(ranks).contains(LottoRank.FIRST);
         assertThat(ranks).contains(LottoRank.SECOND);

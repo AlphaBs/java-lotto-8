@@ -21,10 +21,8 @@ public class LottoGame {
         }
 
         Lotto.validateNumbers(numbers);
-        List<LottoResult> results = lottos.stream()
-            .map(lotto -> new LottoResult(
-                getRank(lotto, numbers, bonus),
-                lotto))
+        List<LottoRank> results = lottos.stream()
+            .map(lotto -> getRank(lotto, numbers, bonus))
             .toList();
 
         isEnd = true;

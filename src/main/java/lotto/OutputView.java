@@ -29,7 +29,7 @@ public class OutputView {
             if (rank == LottoRank.MISS) {
                 continue;
             }
-            System.out.println(rank + " - " + gameResult.countByRank(rank) + "개");
+            output.println(rank + " - " + gameResult.count(rank) + "개");
         }
         
         double rateOfReturn = gameResult.calculateRateOfReturn(LottoStore.LOTTO_PRICE);

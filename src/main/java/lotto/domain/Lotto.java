@@ -38,13 +38,9 @@ public class Lotto {
     }
 
     public int countMatchedNumbers(List<Integer> compareNumbers) {
-        int count = 0;
-        for (int number : compareNumbers) {
-            if (hasNumber(number)) {
-                count++;
-            }
-        }
-        return count;
+        return (int)compareNumbers.stream()
+            .filter(this::hasNumber)
+            .count();
     }
 
     public boolean hasNumber(int number) {

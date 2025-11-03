@@ -4,34 +4,34 @@ import java.util.Collections;
 import java.util.List;
 
 public class LottoGameResult {
-    private final List<LottoResult> results;
+    private final List<LottoRank> ranks;
 
-    public LottoGameResult(List<LottoResult> results) {
-        this.results = results;
+    public LottoGameResult(List<LottoRank> results) {
+        this.ranks = results;
     }
 
-    public List<LottoResult> getResults() {
-        return Collections.unmodifiableList(results);
+    public List<LottoRank> getRanks() {
+        return Collections.unmodifiableList(ranks);
     }
 
-    public long countByRank(LottoRank rank) {
-        return results.stream()
-            .filter(result -> result.rank() == rank)
+    public long count(LottoRank findRank) {
+        return ranks.stream()
+            .filter(rank -> rank == findRank)
             .count();
     }
 
     public Money sumPrize() {
         Money sum = Money.won(0);
-        for (LottoResult result : results) {
-            Money prize = result.rank().getPrize();
+        for (LottoRank rank : ranks) {
+            Money prize = rank.getPrize();
             sum = sum.plus(prize);
         }
         return sum;
     }
 
     public double calculateRateOfReturn(Money price) {
-        long total = results.size() * price.getAmount();
-        long prize = sumPrize().getAmount();
+        long total = ranks.size() * price.amount();
+        long prize = sumPrize().amount();
         return (double) prize / total;
     }
 }
