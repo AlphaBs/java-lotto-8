@@ -1,6 +1,11 @@
 package lotto;
 
 import java.util.List;
+import lotto.domain.Lotto;
+import lotto.domain.LottoGame;
+import lotto.domain.LottoGameResult;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResult;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

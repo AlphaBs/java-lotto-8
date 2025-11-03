@@ -1,8 +1,15 @@
 package lotto;
 
 import java.util.List;
-import lotto.generator.LottoGenerator;
-import lotto.generator.RandomLottoGenerate;
+import lotto.domain.Lotto;
+import lotto.domain.LottoGame;
+import lotto.domain.LottoGameResult;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResult;
+import lotto.domain.LottoStore;
+import lotto.domain.Money;
+import lotto.domain.generator.LottoGenerator;
+import lotto.domain.generator.RandomLottoGenerate;
 
 public class Application {
     public static void main(String[] args) {

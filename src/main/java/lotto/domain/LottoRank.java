@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public enum LottoRank {
     FIRST(Money.won(2_000_000_000L), "6개 일치 (2,000,000,000원)"),

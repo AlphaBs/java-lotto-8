@@ -1,8 +1,8 @@
-package lotto;
+package lotto.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import lotto.generator.LottoGenerator;
+import lotto.domain.generator.LottoGenerator;
 
 public class LottoStore {
     public static final Money LOTTO_PRICE = Money.won(1000);

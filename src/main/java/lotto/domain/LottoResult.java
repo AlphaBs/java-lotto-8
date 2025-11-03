@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public record LottoResult(
     LottoRank rank,

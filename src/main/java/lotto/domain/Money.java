@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public class Money {
     public static final String CURRENCY_WON = "₩";

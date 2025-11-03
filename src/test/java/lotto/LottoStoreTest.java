@@ -4,7 +4,11 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import java.util.List;
-import lotto.generator.RandomLottoGenerate;
+import lotto.domain.Lotto;
+import lotto.domain.LottoGame;
+import lotto.domain.LottoStore;
+import lotto.domain.Money;
+import lotto.domain.generator.RandomLottoGenerate;
 import org.junit.jupiter.api.Test;
 
 public class LottoStoreTest {

@@ -1,5 +1,10 @@
 package lotto;
 
+import lotto.domain.Lotto;
+import lotto.domain.LottoGameResult;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResult;
+import lotto.domain.Money;
 import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Test;
 
