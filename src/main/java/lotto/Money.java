@@ -22,4 +22,13 @@ public class Money {
     public String getCurrency() {
         return this.currency;
     }
+
+    public Money plus(Money money) {
+        if (!this.currency.equals(money.getCurrency())) {
+            throw new IllegalArgumentException("[ERROR] 단위가 다른 돈을 더할 수 없습니다.");
+        }
+
+        long newAmount = this.amount + money.getAmount();
+        return new Money(newAmount, this.currency);
+    }
 }

@@ -14,7 +14,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,3,4,5,6)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -28,7 +29,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,7,4,5,6)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -42,7 +44,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,9,4,5,6)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -56,7 +59,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,3,4,21,45)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -70,7 +74,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,3,21,34,45)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -84,7 +89,8 @@ public class LottoGameTest {
 
         // When
         game.add(new Lotto(List.of(1,2,13,14,15,16)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         assertThat(results.size()).isEqualTo(1);
@@ -103,7 +109,8 @@ public class LottoGameTest {
         game.add(new Lotto(List.of(1,2,3,4,10,11)));
         game.add(new Lotto(List.of(1,2,3,10,11,12)));
         game.add(new Lotto(List.of(1,2,10,11,12,13)));
-        List<LottoResult> results = game.draw(List.of(1,2,3,4,5,6), 7);
+        LottoGameResult gameResult = game.draw(List.of(1,2,3,4,5,6), 7);
+        List<LottoResult> results = gameResult.getResults();
 
         // Then
         List<LottoRank> ranks = results.stream()

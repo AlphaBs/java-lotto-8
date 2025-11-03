@@ -15,7 +15,7 @@ public class LottoGame {
         lottos.add(lotto);
     }
 
-    public List<LottoResult> draw(List<Integer> numbers, int bonus) {
+    public LottoGameResult draw(List<Integer> numbers, int bonus) {
         if (isEnd) {
             throw new IllegalStateException("[ERROR] 이미 종료된 게임입니다.");
         }
@@ -28,7 +28,7 @@ public class LottoGame {
             .toList();
 
         isEnd = true;
-        return results;
+        return new LottoGameResult(results);
     }
 
     private LottoRank getRank(Lotto lotto, List<Integer> numbers, int bonus) {
