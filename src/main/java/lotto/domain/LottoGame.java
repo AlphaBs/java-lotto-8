@@ -22,35 +22,21 @@ public class LottoGame {
 
         Lotto.validateNumbers(numbers);
         List<LottoRank> results = lottos.stream()
-            .map(lotto -> getRank(lotto, numbers, bonus))
+            .map(lotto -> findRank(lotto, numbers, bonus))
             .toList();
 
         isEnd = true;
         return new LottoGameResult(results);
     }
 
-    private LottoRank getRank(Lotto lotto, List<Integer> numbers, int bonus) {
+    private LottoRank findRank(Lotto lotto, List<Integer> numbers, int bonus) {
         int matchedNumbers = lotto.countMatchedNumbers(numbers);
         boolean bonusMatched = lotto.hasNumber(bonus);
 
-        if (matchedNumbers == 6) {
-            return LottoRank.FIRST;
-        }
-
-        if (matchedNumbers == 5 && bonusMatched) {
-            return LottoRank.SECOND;
-        }
-
-        if (matchedNumbers == 5) {
-            return LottoRank.THIRD;
-        }
-
-        if (matchedNumbers == 4) {
-            return LottoRank.FOURTH;
-        }
-
-        if (matchedNumbers == 3) {
-            return LottoRank.FIFTH;
+        for (LottoRank rank : LottoRank.values()) {
+            if (rank.isMatch(matchedNumbers, bonusMatched)) {
+                return rank;
+            }
         }
 
         return LottoRank.MISS;

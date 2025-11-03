@@ -14,21 +14,25 @@ public class Application {
         OutputView output = new OutputView(System.out);
 
         try {
-            LottoGame game = new LottoGame();
-            LottoStore store = new LottoStore(game, new RandomLottoGenerator());
-
-            Money amount = input.inputPurchaseAmount();
-            List<Lotto> lottos = store.purchase(amount);
-            output.printLottoPurchaseResult(lottos);
-
-            List<Integer> winningNumbers = input.inputWinningNumbers();
-            int bonusNumber = input.inputBonusNumber();
-
-            LottoGameResult result = game.draw(winningNumbers, bonusNumber);
-            output.printLottoGameResult(result);
+            startLotto(input, output);
         }
         catch (Exception e) {
             output.printException(e);
         }
+    }
+
+    private static void startLotto(InputView input, OutputView output) {
+        LottoGame game = new LottoGame();
+        LottoStore store = new LottoStore(game, new RandomLottoGenerator());
+
+        Money amount = input.inputPurchaseAmount();
+        List<Lotto> lottos = store.purchase(amount);
+        output.printLottoPurchaseResult(lottos);
+
+        List<Integer> winningNumbers = input.inputWinningNumbers();
+        int bonusNumber = input.inputBonusNumber();
+
+        LottoGameResult result = game.draw(winningNumbers, bonusNumber);
+        output.printLottoGameResult(result);
     }
 }

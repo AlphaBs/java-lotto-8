@@ -1,7 +1,7 @@
 package lotto.domain;
 
 public record Money(long amount, String currency) {
-    public static final String CURRENCY_WON = "₩";
+    public static final String CURRENCY_WON = "원";
 
     public static Money won(long amount) {
         return new Money(amount, CURRENCY_WON);
@@ -14,5 +14,10 @@ public record Money(long amount, String currency) {
 
         long newAmount = this.amount + money.amount();
         return new Money(newAmount, this.currency);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%,d", this.amount()) + this.currency();
     }
 }
