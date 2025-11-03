@@ -1,6 +1,5 @@
 package lotto;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -80,9 +79,9 @@ class LottoTest {
     }
 
     @Test
-    void 로또_번호를_문자열로_바꾼다() {
+    void 로또_번호를_오름차순으로_문자열로_바꾼다() {
         // Given
-        Lotto lotto = new Lotto(List.of(1,2,3,4,5,6));
+        Lotto lotto = new Lotto(List.of(3,6,2,1,4,5));
 
         // When
         String lottoString = lotto.toString();
