@@ -16,8 +16,7 @@ public class LottoGameResult {
 
     public long countByRank(LottoRank rank) {
         return results.stream()
-            .map(LottoResult::rank)
-            .filter(rank::equals)
+            .filter(result -> result.rank() == rank)
             .count();
     }
 

@@ -4,29 +4,31 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoGame;
 import lotto.domain.LottoGameResult;
-import lotto.domain.LottoRank;
-import lotto.domain.LottoResult;
 import lotto.domain.LottoStore;
 import lotto.domain.Money;
-import lotto.domain.generator.LottoGenerator;
-import lotto.domain.generator.RandomLottoGenerate;
+import lotto.domain.generator.RandomLottoGenerator;
 
 public class Application {
     public static void main(String[] args) {
-        LottoGame game = new LottoGame();
-        LottoGenerator generator = new RandomLottoGenerate();
-        LottoStore store = new LottoStore(game, generator);
-        List<Lotto> lottos = store.purchase(Money.won(100000));
-        for (Lotto lotto : lottos) {
-            System.out.println(lotto);
+        InputView input = new InputView(System.out);
+        OutputView output = new OutputView(System.out);
+
+        try {
+            LottoGame game = new LottoGame();
+            LottoStore store = new LottoStore(game, new RandomLottoGenerator());
+
+            Money amount = input.inputPurchaseAmount();
+            List<Lotto> lottos = store.purchase(amount);
+            output.printLottoPurchaseResult(lottos);
+
+            List<Integer> winningNumbers = input.inputWinningNumbers();
+            int bonusNumber = input.inputBonusNumber();
+
+            LottoGameResult result = game.draw(winningNumbers, bonusNumber);
+            output.printLottoGameResult(result);
         }
-        LottoGameResult results = game.draw(List.of(1,2,3,4,5,6), 7);
-        for (LottoResult result : results.getResults()) {
-            System.out.println(result);
+        catch (Exception e) {
+            output.printException(e);
         }
-        for (LottoRank rank : LottoRank.values()) {
-            System.out.println(rank + " : " + results.countByRank(rank));
-        }
-        System.out.println(results.calculateRateOfReturn(LottoStore.LOTTO_PRICE));
     }
 }

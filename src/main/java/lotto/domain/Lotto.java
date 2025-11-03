@@ -58,7 +58,7 @@ public class Lotto {
             .map(Object::toString)
             .toArray(String[]::new);
 
-        String middle = String.join(",", items);
+        String middle = String.join(", ", items);
         return "[" + middle + "]";
     }
 }
